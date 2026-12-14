@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ý tưởng đăng bài</title>
+<meta name="claude:search" content="Ứng dụng gợi ý nội dung mạng xã hội cho homestay: mỗi ngày đưa ra một ý tưởng video, kịch bản quay từng cảnh, lời nhắn mẫu cho công cụ AI chỉnh ảnh và caption sẵn cho Fanpage, TikTok, Zalo. Có kho ý tưởng lọc theo chủ đề, đánh dấu đã quay hoặc đã đăng, và trang nhập thông tin từng nhà. Giống một lịch nội dung kiêm sổ kịch bản quay TikTok.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#18120e);--ink:light-dark(#2a1d15,#f3ebe4);--soft:light-dark(#6f5c4f,#bba99b);
+--top:light-dark(#4a3426,#2a1d15);--topink:#fbf3ec;--card:light-dark(#f7f1ec,#241b15);--line:light-dark(#e6dbd2,#3a2d24);
+--acc:#f26b4f;--accink:#ffffff;--ok:light-dark(#2f7d4f,#6fcf97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--top);color:var(--topink);padding-top:18px}
+header .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:800}
+.date{color:#e9cdb8;font-size:15px;margin:4px 0 0}
+select,input,textarea,button{font:inherit;font-size:16px}
+select,input,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:90px;line-height:1.5}
+header select{width:auto;min-height:44px;background:#5c4334;color:var(--topink);border-color:#7a5a46}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav a{flex:none;color:#e9cdb8;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600}
+nav a.on{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;cursor:pointer;font-weight:600}
+button.main{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+button.small{min-height:36px;padding:4px 12px;font-size:14px}
+button:disabled{opacity:.55;cursor:default}
+main{padding-top:22px;padding-bottom:60px}
+.hidden{display:none!important}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--soft)}
+.tag.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+.idea h2{font-size:clamp(26px,4.6vw,40px);line-height:1.08;margin:10px 0 8px}
+.hook{font-size:18px;margin:0 0 6px}
+.hook b{color:var(--acc)}
+.why{color:var(--soft);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+h3{font-size:20px;margin:30px 0 10px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.shot{flex:0 0 auto;width:158px;aspect-ratio:9/16;scroll-snap-align:start;border-radius:16px;background:linear-gradient(160deg,#5c4334,#2a1d15);color:#fbf3ec;padding:12px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.shot .n{font-size:13px;color:#e9cdb8;font-weight:600}
+.shot .s{position:absolute;top:10px;right:10px;background:var(--acc);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px}
+.shot .w{font-weight:700;font-size:15px;line-height:1.3;margin-top:auto}
+.shot .h{font-size:13px;color:#e9cdb8;margin-top:6px;line-height:1.35}
+.total{color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h4{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box p{margin:0}
+.over{font-size:20px;font-weight:800;line-height:1.25;color:var(--acc)}
+.cap{white-space:pre-wrap;font-size:15px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;max-height:340px;overflow:auto}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.warn{border-left:4px solid var(--acc);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0;font-size:15px;margin-top:14px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:6px}
+.flow div{border-top:4px solid var(--acc);background:var(--card);border-radius:0 0 12px 12px;padding:12px;font-size:15px}
+.flow b{display:block;font-size:16px}
+.ask{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ask input{flex:1 1 220px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters input{flex:1 1 220px}
+.filters select{flex:0 1 200px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.item b{font-size:17px;line-height:1.3}
+.item .t{font-size:14px;color:var(--soft)}
+.item .st{font-size:13px;color:var(--ok);font-weight:600}
+.item .row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+form .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 16px}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--soft);font-size:13px}
+.msg{font-size:15px;color:var(--ok);font-weight:600;min-height:22px;margin-top:8px}
+.err{color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <h1>Ý tưởng đăng bài</h1>
+        <p class="date" id="today"></p>
+      </div>
+      <select id="house" aria-label="Chọn nhà"></select>
+    </div>
+    <nav id="tabs">
+      <a href="#hom-nay" data-v="hom-nay">Hôm nay</a>
+      <a href="#kho" data-v="kho">Kho ý tưởng</a>
+      <a href="#nha" data-v="nha">Thông tin nhà</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+<div class="wrap">
+
+<section id="v-hom-nay">
+  <div id="idea" class="idea"></div>
+
+  <h3>Sau khi quay xong</h3>
+  <div class="flow">
+    <div><b>1. CapCut</b>Thả clip vào mẫu gợi ý, thêm chữ chèn, nhạc. Lưu một kiểu màu ấm dùng cho mọi video.</div>
+    <div><b>2. Ảnh cần đẹp hơn</b>Dán lời nhắn mẫu vào Gemini hoặc ChatGPT cùng ảnh.</div>
+    <div><b>3. Ảnh thành video</b>Đưa ảnh đã sửa vào Kling hoặc Veo để có chuyển động nhẹ.</div>
+    <div><b>4. Đăng</b>Sao chép caption từng kênh ở trên, bấm "Đã đăng".</div>
+  </div>
+
+  <div id="aibox" class="hidden">
+  <h3>Nghĩ ý tưởng mới bằng AI</h3>
+  <p class="why">Gõ chủ đề bạn đang nghĩ tới, ví dụ "trời mưa", "khai trương Sola Home", "phòng mới sơn lại". Để trống thì AI tự chọn.</p>
+  <div class="ask">
+    <input id="topic" placeholder="Chủ đề (không bắt buộc)">
+    <button id="gen" class="main">Nghĩ giúp tôi</button>
+  </div>
+  <p class="msg" id="genmsg"></p>
+  </div>
+</section>
+
+<section id="v-kho" class="hidden">
+  <div class="filters">
+    <input id="q" type="search" placeholder="Tìm ý tưởng…" aria-label="Tìm ý tưởng">
+    <select id="cat" aria-label="Chủ đề"></select>
+    <select id="stt" aria-label="Trạng thái">
+      <option value="">Tất cả</option><option value="chua">Chưa quay</option><option value="quay">Đã quay</option><option value="dang">Đã đăng</option>
+    </select>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="v-nha" class="hidden">
+  <p class="why">Thông tin này được ghép vào caption. Ô nào để trống thì caption bỏ dòng đó. Chỉ ghi tiện ích phòng thật sự có.</p>
+  <form id="hf">
+    <h3 id="hname">Nhà</h3>
+    <div class="f">
+      <label>Tên trên mạng xã hội<input id="h-ten"></label>
+      <label>Khu vực<small>Ví dụ: Tân Phú, Q2</small><input id="h-khu"></label>
+      <label>Địa chỉ<input id="h-dc"></label>
+      <label>Hotline / Zalo<input id="h-tel" inputmode="tel"></label>
+      <label>Giá 2 giờ thấp nhất<input id="h-g2"></label>
+      <label>Giá 3 giờ thấp nhất<input id="h-g3"></label>
+      <label>Giá qua đêm thấp nhất<input id="h-gd"></label>
+      <label>Giá tháng<small>Để trống nếu không cho thuê tháng</small><input id="h-gt"></label>
+      <label>Loại phòng<small>Cách nhau bằng dấu phẩy</small><input id="h-loai"></label>
+      <label>Điểm nổi bật<small>Mỗi điểm một dòng</small><textarea id="h-nb"></textarea></label>
+      <label>Hashtag<input id="h-tag"></label>
+      <label>Có nhận trang trí sinh nhật, kỷ niệm?<select id="h-tt"><option value="">Không</option><option value="1">Có</option></select></label>
+    </div>
+    <div class="acts"><button class="main" type="submit">Lưu</button><button type="button" id="hreset">Về mặc định</button></div>
+    <p class="msg" id="hmsg"></p>
+  </form>
+</section>
+
+</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ---------- Dữ liệu mặc định ----------
+const HOUSES0 = {
+  olie: {ten:"Olie Home", khu:"Tân Phú", dc:"11-19 đường S3, P. Tây Thạnh, TP.HCM", tel:"0904168770", g2:"170k", g3:"220k", gd:"439k", gt:"",
+    loai:"Ban công, Cửa sổ",
+    nb:"View công viên xanh mát\nMáy chiếu + Netflix\nĐèn vàng ấm\nRiêng tư, tự check-in bằng mật khẩu\nPhòng ban công thoáng",
+    tag:"#OlieHome #HomestaySaiGon #HenHoCapDoi #DateNight", tt:""},
+  sola: {ten:"Sola Home", khu:"", dc:"", tel:"", g2:"", g3:"", gd:"", gt:"", loai:"",
+    nb:"Đón nắng, giữ bình yên\nKhông gian mộc mạc, nhiều cây xanh",
+    tag:"#SolaHome #HomestaySaiGon", tt:""}
+};
+
+const CATS = {phong:"Giới thiệu phòng", capdoi:"Hẹn hò cặp đôi", km:"Giá & khuyến mãi", hau:"Hậu trường", tienich:"Hướng dẫn, tiện ích", review:"Khách nói gì", le:"Dịp lễ", trend:"Bắt trend", ai:"Do AI nghĩ"};
+
+// dịp: [tên, tháng, ngày] ; Tết theo năm
+const OCC = [["valentine","Valentine",2,14],["8-3","8/3",3,8],["30-4","Lễ 30/4",4,30],["2-9","Lễ 2/9",9,2],["20-10","20/10",10,20],["noel","Giáng sinh",12,24],["nam-moi","Năm mới",12,31]];
+const TET = {2027:"2027-02-06",2028:"2028-01-26",2029:"2029-02-13"};
+
+// shots: [cảnh, giây, cách quay]
+const IDEAS = [
+{id:"pov-tron-viec",cat:"capdoi",title:"POV: 2 tiếng trốn việc cùng người thương",hook:"POV: tụi mình có đúng 2 tiếng",
+ why:"Kiểu POV dễ quay, người xem tự đặt mình vào. Hợp với khách đặt theo giờ.",
+ shots:[["Tay mở cửa phòng",2,"Quay từ sau lưng, ngang vai"],["Bật đèn, phòng sáng ấm dần",2,"Đứng ở cửa, quay rộng"],["Thả túi, ngả lưng xuống giường",2,"Quay từ cuối giường"],["Bật máy chiếu, chọn phim",3,"Qua vai, hướng về màn chiếu"],["Hai ly nước trên bàn, ánh đèn vàng",2,"Cận cảnh, để mờ phía sau"],["Đồng hồ điện thoại hiện giờ",1,"Cận, kết thúc video"]],
+ text:"Chỉ từ {g2} / 2 giờ",music:"Lofi chill, nhịp chậm",capcut:"Tìm mẫu \"POV\" hoặc \"date night\" khoảng 6 cảnh",
+ ai:"Chỉnh ảnh này cho ấm hơn như buổi tối: đèn vàng dịu, bóng đổ mềm, giữ nguyên mọi đồ đạc và kích thước phòng.",
+ msg:"Không cần đi xa, chỉ cần một căn phòng riêng tư, đèn vàng ấm và bộ phim hai đứa cùng thích."},
+{id:"ngay-dem",cat:"phong",title:"Cùng một phòng lúc 2 giờ chiều và 9 giờ tối",hook:"Cùng 1 phòng, 2 không khí",
+ why:"Chuyển cảnh ngày sang đêm luôn gây tò mò, khoe được cả ánh sáng tự nhiên lẫn đèn.",
+ shots:[["Toàn phòng ban ngày, rèm mở",3,"Đặt điện thoại cố định ở 1 góc, nhớ vị trí"],["Cùng góc đó buổi tối, chỉ bật đèn vàng",3,"Đúng vị trí cũ, búng tay để chuyển"],["Cận gối, chăn ban ngày",2,"Cận"],["Cận gối, chăn buổi tối có máy chiếu sáng",2,"Cùng góc cận"]],
+ text:"2PM vs 9PM",music:"Nhạc có tiếng búng tay hoặc beat chuyển",capcut:"Mẫu \"day to night\" hoặc dùng hiệu ứng chuyển \"búng tay\"",
+ ai:"Từ ảnh phòng ban ngày này, tạo bản buổi tối: ngoài cửa sổ tối, trong phòng chỉ có đèn vàng ấm. Không thêm hay bớt đồ đạc.",
+ msg:"Ban ngày đầy nắng, buổi tối đèn vàng ấm áp. Bạn thích ghé giờ nào?"},
+{id:"truoc-sau-don",cat:"hau",title:"Phòng trước và sau khi dọn",hook:"Khách vừa trả phòng… và 20 phút sau",
+ why:"Video dọn phòng có nhiều lượt xem, đồng thời trả lời nỗi lo về vệ sinh.",
+ shots:[["Giường ga nhàu, gối lệch (không quay rác)",2,"Quay rộng từ cửa"],["Tháo ga, tua nhanh",3,"Đặt cố định, quay tua nhanh"],["Trải ga mới căng phẳng",2,"Từ trên xuống"],["Xếp gối, gấp khăn",2,"Cận tay"],["Xịt thơm, mở rèm",2,"Cận"],["Toàn phòng sạch, bật đèn",2,"Đúng góc cảnh đầu"]],
+ text:"Mỗi lượt khách: thay ga, dọn sạch",music:"Nhạc vui, nhịp nhanh",capcut:"Mẫu \"before after\" hoặc \"cleaning\"",ai:"",
+ msg:"Mỗi lượt khách đều được thay ga gối, dọn sạch và thơm tho trước khi bạn tới."},
+{id:"checkin-tu-dong",cat:"tienich",title:"Check-in không cần gặp ai",hook:"Đến homestay mà không phải gặp ai?",
+ why:"Khách cặp đôi rất quan tâm sự riêng tư. Đây là điểm bán hàng mạnh.",
+ shots:[["Đứng trước cổng nhà",2,"Quay từ ngoài đường vào"],["Ngón tay bấm mã cổng (che số)",2,"Cận khóa"],["Đi lên cầu thang",2,"Quay theo sau"],["Bấm mã phòng, cửa mở",2,"Cận"],["Bước vào, bật đèn",2,"Từ cửa nhìn vào"]],
+ text:"Tự check-in bằng mật khẩu",music:"Nhạc nhẹ, bí ẩn",capcut:"Mẫu \"vlog\" 5 cảnh",ai:"",
+ msg:"Bạn nhận mật khẩu cổng và phòng ngay trước giờ hẹn, tự vào phòng, không phải gặp ai."},
+{id:"goc-song-ao",cat:"phong",title:"Đếm số góc sống ảo trong một phòng",hook:"Phòng này có mấy góc chụp ảnh đẹp?",
+ why:"Khách trẻ chọn phòng vì ảnh đẹp. Video dạng đếm giữ người xem tới cuối.",
+ shots:[["Góc 1: cửa sổ hoặc ban công",1.5,"Đứng thẳng, quay dọc"],["Góc 2: giường và đèn",1.5,""],["Góc 3: gương",1.5,"Quay vào gương, người tạo dáng"],["Góc 4: bàn nhỏ, ly nước",1.5,"Cận"],["Góc 5: chỗ có cây xanh",1.5,""],["Người tạo dáng ở góc đẹp nhất",2,"Ánh sáng từ cửa sổ chiếu vào mặt"]],
+ text:"1… 2… 3… 4… 5 góc",music:"Nhạc trend đang hot",capcut:"Mẫu có số đếm 1-5",
+ ai:"Tăng ánh sáng tự nhiên từ cửa sổ cho ảnh này, màu ấm nhẹ, giữ nguyên căn phòng như thật.",
+ msg:"Một phòng mà chụp được đủ kiểu ảnh. Nhớ mang theo outfit đẹp nha."},
+{id:"rap-phim-rieng",cat:"capdoi",title:"Rạp phim riêng cho hai người",hook:"Rạp phim riêng, không ai đá ghế sau",
+ why:"Máy chiếu + Netflix là điểm khác biệt, nên quay riêng một video.",
+ shots:[["Tắt đèn phòng",1,"Quay rộng"],["Máy chiếu bật, tường sáng lên",2,"Từ sau giường hướng về tường"],["Màn hình chọn phim",2,"Cận màn chiếu"],["Chăn, gối, bắp nước trên bàn",2,"Cận"],["Hai người ngồi xem, nhìn từ sau",3,"Quay từ phía sau, thấy cả màn chiếu"]],
+ text:"Máy chiếu + Netflix có sẵn",music:"Nhạc phim nhẹ nhàng",capcut:"Mẫu \"movie night\"",
+ ai:"Chỉnh ảnh thành không khí buổi tối xem phim: ánh sáng từ máy chiếu hắt lên tường, thêm đèn vàng nhỏ dịu. Giữ nguyên đồ đạc.",
+ msg:"Máy chiếu, Netflix, chăn êm. Hai bạn chỉ cần mang theo bắp rang."},
+{id:"keo-rem",cat:"phong",title:"Kéo rèm buổi sáng",hook:"Sáng ngủ dậy, kéo rèm ra là thấy…",
+ why:"Khoảnh khắc ánh sáng tràn vào rất dễ quay đẹp, khoe được view.",
+ shots:[["Phòng tối, rèm đóng",2,"Quay từ giường"],["Tay kéo rèm, nắng tràn vào",3,"Quay ngược sáng"],["Bước ra ban công hoặc nhìn qua cửa sổ",3,"Quay theo sau"],["Cận cây xanh, view bên ngoài",2,"Cận"]],
+ text:"Chào buổi sáng từ {ten}",music:"Acoustic nhẹ",capcut:"Mẫu \"morning\"",
+ ai:"",msg:"Thức dậy với nắng sớm và cây xanh, một buổi sáng chậm rãi đúng nghĩa."},
+{id:"chon-phong",cat:"phong",title:"Bạn chọn phòng nào?",hook:"{loai1} hay {loai2}? Bạn chọn phòng nào?",
+ why:"Câu hỏi hai lựa chọn kéo bình luận, giúp video lên xu hướng.",
+ shots:[["Phòng loại 1 toàn cảnh",3,"Đi chậm từ cửa vào"],["Phòng loại 2 toàn cảnh",3,"Cùng cách đi"],["Cận điểm hay nhất phòng 1",2,""],["Cận điểm hay nhất phòng 2",2,""]],
+ text:"Bình luận 1 hoặc 2",music:"Nhạc trend",capcut:"Mẫu chia đôi màn hình \"this or that\"",ai:"",
+ msg:"Hai loại phòng, giá chênh nhau chút xíu. Bình luận phòng bạn thích nha!"},
+{id:"tour-30s",cat:"phong",title:"Tour phòng một lần quay",hook:"Đặt phòng xong, đây là thứ bạn nhận được",
+ why:"Một cảnh liền không cắt giúp khách tin ảnh thật, không chỉnh sửa.",
+ shots:[["Mở cửa, đi vào",3,"Quay liền một mạch, đi chậm, điện thoại ngang ngực"],["Lia qua giường, đèn",4,""],["Nhà tắm",4,""],["Máy chiếu, cửa sổ hoặc ban công",4,""],["Quay lại giường, kết thúc",3,""]],
+ text:"Quay liền, không chỉnh",music:"Nhạc nhẹ",capcut:"Không cần mẫu, chỉ thêm chữ và nhạc",ai:"",
+ msg:"Quay liền một mạch để bạn thấy phòng thật ngoài đời trông thế nào."},
+{id:"bang-gia",cat:"km",title:"Bảng giá dễ hiểu",hook:"2 tiếng bao nhiêu? Qua đêm bao nhiêu?",
+ why:"Đây là câu khách hỏi nhiều nhất, trả lời sẵn sẽ bớt tin nhắn hỏi giá.",
+ shots:[["Toàn phòng",2,"Quay rộng"],["Chữ giá 2 giờ trên nền phòng",2,"Cảnh nền chậm"],["Chữ giá 3 giờ",2,""],["Chữ giá qua đêm",2,""],["Cảnh cửa phòng mở mời vào",2,""]],
+ text:"2 giờ {g2} · 3 giờ {g3} · Qua đêm {gd}",music:"Nhạc vui",capcut:"Mẫu chữ chạy, danh sách",ai:"",
+ msg:"Giá rõ ràng, không phụ thu bất ngờ. Nhắn để giữ phòng giờ bạn muốn."},
+{id:"ngay-thuong",cat:"km",title:"Ngày thường phòng đẹp còn trống",hook:"Thứ 2 đến thứ 5 là lúc phòng đẹp còn trống nhiều nhất",when:"thuong",
+ why:"Đẩy khách sang ngày thường giúp lấp phòng trống.",
+ shots:[["Lịch trên điện thoại, chỉ vào thứ 2-5",2,"Cận"],["Phòng đẹp nhất toàn cảnh",3,""],["Ban công hoặc cửa sổ có nắng",2,""],["Giường gọn gàng, đèn",2,""]],
+ text:"Ngày thường dễ đặt giờ đẹp",music:"Nhạc nhẹ",capcut:"Mẫu 4 cảnh",ai:"",
+ msg:"Ngày thường dễ đặt phòng đẹp, giờ đẹp. Nhắn sớm để chọn phòng bạn thích."},
+{id:"con-phong-toi-nay",cat:"km",title:"Tối nay còn phòng",hook:"Tối nay còn phòng trống, ai nhanh tay?",
+ why:"Bài ngắn, gấp, hợp đăng Zalo và story buổi chiều.",
+ shots:[["Cửa phòng mở, đèn bật sẵn",2,""],["Giường thơm tho",2,""],["Máy chiếu sáng",2,""]],
+ text:"Tối nay còn phòng",music:"Nhạc nhanh",capcut:"Mẫu 3 cảnh",ai:"",
+ msg:"Tối nay vẫn còn phòng. Nhắn liền để giữ giờ nha."},
+{id:"cuoi-tuan",cat:"km",title:"Cuối tuần đặt sớm",hook:"Cuối tuần này đi đâu? Đặt sớm kẻo hết phòng",when:"cuoituan",
+ why:"Thứ 5, thứ 6 là lúc người ta lên kế hoạch cuối tuần.",
+ shots:[["Hai người chuẩn bị đồ, xách túi",2,""],["Mở cửa phòng",2,""],["Ngồi ban công hoặc cạnh cửa sổ",3,""],["Xem phim",2,""]],
+ text:"Cuối tuần này ở {ten}",music:"Nhạc vui",capcut:"Mẫu \"weekend\"",ai:"",
+ msg:"Cuối tuần phòng kín nhanh lắm. Đặt sớm để chọn giờ đẹp."},
+{id:"mot-ngay-chu-homestay",cat:"hau",title:"Một ngày của chủ homestay",hook:"Một ngày của chủ homestay nhỏ",
+ why:"Người xem thích hậu trường chân thật, tạo thiện cảm với thương hiệu.",
+ shots:[["Sáng mở cổng",2,""],["Bỏ ga vào máy giặt",2,"Cận"],["Phơi khăn",2,""],["Kiểm tra phòng, chỉnh gối",2,""],["Nhắn tin cho khách (che nội dung)",2,"Cận điện thoại"],["Tối tắt đèn hành lang",2,""]],
+ text:"Một ngày ở {ten}",music:"Vlog nhẹ",capcut:"Mẫu \"a day in my life\"",ai:"",
+ msg:"Đằng sau mỗi căn phòng thơm tho là cả ngày chuẩn bị. Cảm ơn mọi người đã ghé."},
+{id:"giat-ga",cat:"hau",title:"Ga gối được giặt thế nào",hook:"Câu hỏi nhiều nhất: ga gối có thay không?",
+ why:"Trả lời thẳng nỗi lo vệ sinh, nhất là với khách theo giờ.",
+ shots:[["Ga trắng cho vào máy giặt",2,"Cận"],["Phơi ga dưới nắng",2,""],["Gấp ga sạch",2,"Cận tay"],["Trải ga lên giường",2,"Từ trên xuống"]],
+ text:"Thay ga gối mỗi lượt khách",music:"Nhạc nhẹ",capcut:"Mẫu 4 cảnh",ai:"",
+ msg:"Có nha! Mỗi lượt khách đều được thay ga gối sạch."},
+{id:"co-san-gi",cat:"tienich",title:"Trong phòng có sẵn gì?",hook:"Đi tay không vẫn đủ đồ",
+ why:"Liệt kê đồ dùng giúp khách yên tâm. Chỉ quay những thứ phòng thật sự có.",
+ shots:[["Khăn tắm gấp gọn",1.5,"Cận"],["Dầu gội, sữa tắm",1.5,""],["Máy sấy tóc",1.5,""],["Ấm siêu tốc, ly",1.5,""],["Máy chiếu",1.5,""],["Máy lạnh",1.5,""]],
+ text:"Đi tay không vẫn đủ đồ",music:"Nhạc vui",capcut:"Mẫu checklist có dấu tick",ai:"",
+ msg:"Khăn, dầu gội, máy sấy, máy chiếu… có sẵn hết. Bạn chỉ cần đến."},
+{id:"meo-may-lanh",cat:"tienich",title:"Mẹo bật máy lạnh",hook:"Vào phòng mà máy lạnh không chạy? Xem cái này",
+ why:"Khách hay vướng chỗ này. Video ngắn giúp đỡ gọi hỏi và dễ được chia sẻ.",
+ shots:[["Máy lạnh bấm không chạy",2,""],["Cắm thẻ chìa khóa vào ổ điện, nhấn xuống",3,"Cận tay"],["Máy lạnh chạy, gió thổi",2,""]],
+ text:"Cắm thẻ chìa khóa vào ổ điện rồi nhấn xuống",music:"Nhạc vui ngắn",capcut:"Mẫu \"mẹo nhỏ\"",ai:"",
+ msg:"Mẹo nhỏ: cắm thẻ chìa khóa vào ổ điện và nhấn xuống là máy lạnh chạy liền."},
+{id:"duong-den",cat:"tienich",title:"Đường đến homestay",hook:"Lần đầu tới? Đi theo mình nè",
+ why:"Giúp khách lần đầu không bị lạc, bớt gọi hỏi đường.",
+ shots:[["Đầu đường lớn gần nhất",2,"Quay từ xe hoặc đi bộ"],["Rẽ vào đường nhỏ, mốc dễ nhận",3,""],["Biển tên, cổng nhà",2,""],["Chỗ để xe",2,""]],
+ text:"📍 {khu}",music:"Nhạc vlog",capcut:"Mẫu có mũi tên chỉ đường",ai:"",
+ msg:"Đường đến dễ lắm, có chỗ để xe. Lưu video lại để lần đầu tới không bị lạc."},
+{id:"tin-nhan-khach",cat:"review",title:"Khách nhắn gì sau khi trả phòng?",hook:"Khách nhắn gì sau khi trả phòng?",
+ why:"Lời khen thật thuyết phục hơn mọi quảng cáo.",
+ shots:[["Ảnh chụp tin nhắn khen (che tên, ảnh đại diện)",3,"Chụp màn hình"],["Cảnh phòng khách đã ở",2,""],["Tin nhắn khen thứ 2",3,""],["Cảnh phòng đẹp",2,""]],
+ text:"Cảm ơn bạn đã ghé",music:"Nhạc ấm áp",capcut:"Mẫu \"feedback\"",ai:"",
+ note:"Chỉ dùng tin nhắn thật và nên xin phép khách. Không tự viết lời khen.",
+ msg:"Đọc tin nhắn của khách là động lực lớn nhất của tụi mình. Cảm ơn mọi người."},
+{id:"anh-khach-chup",cat:"review",title:"Ảnh khách chụp ở phòng",hook:"Khách chụp ở đây đẹp cỡ này",
+ why:"Ảnh khách thật là nguồn ảnh miễn phí, lại chứng minh phòng ngoài đời đẹp.",
+ shots:[["Ảnh khách 1",1.5,"Ảnh khách gửi"],["Ảnh khách 2",1.5,""],["Ảnh khách 3",1.5,""],["Cảnh phòng trống cùng góc",2,""]],
+ text:"Ảnh khách tự chụp",music:"Nhạc trend",capcut:"Mẫu ghép ảnh",ai:"",
+ note:"Xin phép khách trước khi đăng. Có thể đổi lại bằng mã giảm giá lần sau.",
+ msg:"Toàn ảnh khách tự chụp nè. Bạn cũng muốn có bộ ảnh như vầy không?"},
+{id:"trang-tri-sinh-nhat",cat:"capdoi",title:"Trang trí sinh nhật bất ngờ",hook:"Bạn ấy tưởng chỉ đi xem phim…",need:"tt",
+ why:"Gói trang trí có giá cao hơn, video bất ngờ được chia sẻ nhiều.",
+ shots:[["Phòng bình thường",2,""],["Treo bóng bay, dây đèn",3,"Tua nhanh"],["Nến, hoa, bánh trên bàn",2,"Cận"],["Tắt đèn, chỉ còn nến",2,""],["Người kia mở cửa bước vào",3,"Quay từ trong phòng ra cửa"]],
+ text:"Nhận trang trí sinh nhật, kỷ niệm",music:"Nhạc sinh nhật nhẹ nhàng",capcut:"Mẫu \"surprise\"",
+ ai:"Chỉnh ảnh phòng đã trang trí này cho ánh nến lung linh hơn, màu ấm, giữ nguyên đồ trang trí thật.",
+ msg:"Nhận trang trí sinh nhật, kỷ niệm theo yêu cầu. Inbox để xem mẫu và báo giá."},
+{id:"ngay-mua",cat:"capdoi",title:"Sài Gòn mưa rồi, trốn vào đâu?",hook:"Sài Gòn mưa rồi, trốn vào đâu đây?",when:"mua",
+ why:"Mùa mưa đăng đúng lúc trời mưa sẽ trúng tâm trạng người xem.",
+ shots:[["Mưa rơi ngoài cửa sổ",3,"Cận kính cửa"],["Trong phòng đèn vàng, chăn ấm",2,""],["Mì ly, nước nóng",2,"Cận, có khói"],["Máy chiếu chiếu phim",3,""]],
+ text:"Mưa thì vào đây",music:"Tiếng mưa + lofi",capcut:"Mẫu \"rainy day\"",
+ ai:"Biến ảnh phòng này thành video chuyển động nhẹ: mưa rơi ngoài cửa sổ, đèn trong phòng hơi lung linh, camera tiến chậm.",
+ msg:"Ngoài trời mưa, trong này có chăn ấm, đèn vàng và bộ phim hay."},
+{id:"tron-nang",cat:"capdoi",title:"Ngoài kia 36 độ, trong này 25 độ",hook:"Ngoài kia 36 độ, trong này 25 độ",when:"nang",
+ why:"Mùa nắng nóng, máy lạnh mát là lý do đặt phòng theo giờ.",
+ shots:[["Đường phố nắng gắt",2,""],["Mở cửa phòng, hơi lạnh",2,""],["Điều khiển máy lạnh 25 độ",2,"Cận"],["Nằm giường, thở phào",2,""]],
+ text:"Trốn nắng 2 tiếng",music:"Nhạc vui",capcut:"Mẫu so sánh nóng và mát",ai:"",
+ msg:"Trốn cái nóng Sài Gòn vài tiếng với máy lạnh mát rượi."},
+{id:"do-an-giao-toi",cat:"capdoi",title:"Hẹn hò kiểu lười",hook:"Hẹn hò kiểu lười: phim + đồ ăn giao tận cửa",
+ why:"Trend hẹn hò ở nhà rất hợp khách cặp đôi.",
+ shots:[["Đặt đồ ăn trên điện thoại",2,"Cận"],["Nhận đồ ở cổng",2,""],["Bày đồ ăn ra bàn",2,"Từ trên xuống"],["Ăn và xem phim",3,""]],
+ text:"Không cần ra ngoài",music:"Nhạc vui",capcut:"Mẫu \"lazy date\"",ai:"",
+ note:"Quay cảnh ăn ở bàn, không ăn trên giường, theo nội quy.",
+ msg:"Đặt đồ ăn giao tới, bật phim lên, vậy là đủ một buổi hẹn."},
+{id:"goi-y-phim",cat:"capdoi",title:"Gợi ý phim xem cùng người yêu",hook:"5 phim nên xem cùng người yêu",
+ why:"Video danh sách dễ được lưu lại, kéo người xem quay lại kênh.",
+ shots:[["Phòng tối, máy chiếu bật",2,""],["Chữ tên phim 1 trên nền phòng",2,""],["Tên phim 2",2,""],["Tên phim 3",2,""],["Tên phim 4",2,""],["Tên phim 5, hai người xem",2,""]],
+ text:"Lưu lại để xem nha",music:"Nhạc phim",capcut:"Mẫu danh sách 5 mục",ai:"",
+ note:"Chỉ ghi tên phim bằng chữ. Không quay hay chiếu lại cảnh trong phim.",
+ msg:"Lưu lại danh sách này cho buổi hẹn sắp tới. Bạn thích phim nào nhất?"},
+{id:"hoi-dap",cat:"tienich",title:"Trả lời 3 câu khách hay hỏi",hook:"Có cần CCCD không? Đến sớm được không?",
+ why:"Bớt việc trả lời tin nhắn lặp lại.",
+ shots:[["Người nói trước ống kính hoặc chữ câu hỏi 1",3,""],["Câu trả lời và cảnh phòng",3,""],["Câu hỏi 2",3,""],["Câu hỏi 3",3,""]],
+ text:"Hỏi nhanh đáp gọn",music:"Nhạc nền nhỏ",capcut:"Mẫu hỏi đáp",ai:"",
+ msg:"Cần gửi CCCD người ở cùng. Đến sớm được, phụ thu theo giờ. Đổi giờ thì báo trước nha."},
+{id:"noi-quy-vui",cat:"tienich",title:"Nội quy nhưng đọc không chán",hook:"Nội quy homestay nhưng đọc không thấy chán",
+ why:"Nói quy định bằng giọng vui, khách nhớ mà không thấy khó chịu.",
+ shots:[["Chữ: Rút thẻ chìa khóa khi về",2,"Cận ổ điện"],["Chữ: Tắt hết thiết bị điện",2,""],["Chữ: Gom rác giúp tụi mình",2,""],["Chữ: Đóng chặt cửa nhà xe 😆",3,"Cận cửa nhà xe"]],
+ text:"Lỡ mất tài sản là bị truy tố đấy nha 😆",music:"Nhạc hài",capcut:"Mẫu chữ vui",ai:"",
+ msg:"Vài điều nhỏ để lần sau tới phòng vẫn thơm tho như vậy. Cảm ơn bạn nhiều!"},
+{id:"chuan-bi-don-khach",cat:"hau",title:"5 phút cuối trước khi khách tới",hook:"Khách sắp tới, mình làm gì trong 5 phút cuối?",
+ why:"Cho thấy sự chu đáo, dễ quay trong lúc chuẩn bị thật.",
+ shots:[["Bật máy lạnh trước",2,"Cận remote"],["Bật đèn vàng",2,""],["Xịt thơm",2,""],["Chỉnh gối, vuốt ga",2,""],["Đóng cửa, khóa mã",2,""]],
+ text:"Phòng đã sẵn sàng",music:"Nhạc nhẹ",capcut:"Mẫu checklist",ai:"",
+ msg:"Phòng được bật máy lạnh sẵn, thơm tho trước khi bạn đến."},
+{id:"asmr-don-phong",cat:"trend",title:"ASMR dọn phòng",hook:"(Không lời, chỉ có âm thanh)",
+ why:"Video âm thanh thật đang là trend, xem thư giãn, ít tốn công dựng.",
+ shots:[["Kéo rèm (tiếng rèm)",2,"Cận, tắt nhạc"],["Giũ ga (tiếng vải)",2,""],["Bật công tắc đèn",1,"Cận"],["Rót nước vào ly",2,"Cận"],["Đặt khăn lên giường",2,""]],
+ text:"ASMR",music:"Không nhạc, giữ tiếng thật",capcut:"Không cần mẫu, tăng âm lượng tiếng gốc",ai:"",
+ msg:"Một chút âm thanh thư giãn từ căn phòng nhỏ."},
+{id:"2-hay-3-tieng",cat:"km",title:"Nên đặt 2 tiếng hay 3 tiếng?",hook:"Đặt 2 tiếng hay 3 tiếng thì lợi hơn?",
+ why:"Giúp khách nâng gói, tăng doanh thu mỗi lượt.",
+ shots:[["Chữ 2 giờ {g2}",2,"Nền phòng"],["Chữ 3 giờ {g3}",2,""],["Xem phim trọn một bộ",3,""],["Kết luận: thêm chút xíu được thêm 1 tiếng",2,""]],
+ text:"Thêm chút xíu, thêm 1 tiếng",music:"Nhạc vui",capcut:"Mẫu so sánh",ai:"",
+ msg:"Xem trọn một bộ phim thì nên đặt 3 tiếng cho thong thả."},
+{id:"qua-dem",cat:"km",title:"Gói qua đêm",hook:"Ở từ tối tới sáng chỉ {gd}",
+ why:"Khách theo giờ hay không biết có gói qua đêm rẻ.",
+ shots:[["Tối đến mở cửa phòng",2,""],["Xem phim, đèn vàng",2,""],["Ngủ ngon (cảnh chăn gối)",2,""],["Sáng kéo rèm, nắng",2,""]],
+ text:"Qua đêm {gd}",music:"Nhạc nhẹ",capcut:"Mẫu tối sang sáng",ai:"",
+ msg:"Ở từ tối tới sáng, có máy chiếu, ngủ ngon, sáng đón nắng."},
+{id:"thue-thang",cat:"km",title:"Thuê theo tháng",hook:"Tìm phòng ở tháng có máy chiếu và ban công?",need:"gt",
+ why:"Khách tháng mang lại doanh thu đều.",
+ shots:[["Tour phòng nhanh",4,""],["Góc làm việc, bàn",2,""],["Chỗ phơi đồ, để xe",2,""],["Buổi tối thư giãn",2,""]],
+ text:"Thuê tháng {gt}",music:"Nhạc nhẹ",capcut:"Mẫu tour phòng",ai:"",
+ msg:"Có phòng thuê tháng, dọn vào ở ngay."},
+{id:"doan-gia",cat:"trend",title:"Đoán giá phòng",hook:"Đoán xem phòng này 2 tiếng bao nhiêu?",
+ why:"Video đố khiến người xem bình luận đoán, tăng tương tác.",
+ shots:[["Tour nhanh phòng đẹp nhất",4,""],["Chữ: Đoán giá đi",2,""],["Ba mức giá để chọn",2,""],["Mở đáp án",2,""]],
+ text:"Đáp án: {g2}",music:"Nhạc hồi hộp",capcut:"Mẫu đố vui",ai:"",
+ msg:"Bạn đoán đúng không? Phòng đẹp mà giá dễ chịu lắm."},
+{id:"tra-loi-binh-luan",cat:"trend",title:"Trả lời bình luận bằng video",hook:"Trả lời bình luận: \"Phòng có giống ảnh không?\"",
+ why:"TikTok ưu tiên video trả lời bình luận. Chọn bình luận thật trên kênh.",
+ shots:[["Ghim bình luận lên màn hình",2,"Dùng tính năng trả lời bằng video"],["Quay liền phòng thật",5,""],["Kết luận",2,""]],
+ text:"Quay thật, không chỉnh",music:"Nhạc nền nhỏ",capcut:"Dùng tính năng trả lời của TikTok",ai:"",
+ msg:"Phòng ngoài đời y chang nè, quay liền không chỉnh."},
+{id:"phong-ke-chuyen",cat:"trend",title:"Căn phòng tự kể chuyện",hook:"Mình là phòng {phong}, hôm nay mình đón…",
+ why:"Kiểu đồ vật tự kể chuyện lạ, dễ gây nhớ thương hiệu.",
+ shots:[["Cửa phòng có số",2,"Cận"],["Phòng trống chờ khách",2,""],["Khách tới (quay sau lưng)",2,""],["Sau đó dọn lại gọn gàng",2,""],["Tắt đèn, chờ khách mới",2,""]],
+ text:"Một ngày của phòng {phong}",music:"Nhạc kể chuyện",capcut:"Mẫu có giọng đọc AI",ai:"",
+ msg:"Mỗi ngày căn phòng nhỏ này đón bao câu chuyện dễ thương."},
+{id:"chi-tiet-nho",cat:"phong",title:"Những chi tiết nhỏ",hook:"Những chi tiết nhỏ làm nên căn phòng",
+ why:"Cận cảnh đẹp mắt, khoe sự chăm chút.",
+ shots:[["Công tắc đèn, đèn bật",1.5,"Cận"],["Khăn gấp",1.5,"Cận"],["Ly và ấm",1.5,""],["Cây xanh",1.5,""],["Gối và chăn",1.5,""],["Toàn phòng",2,""]],
+ text:"Chăm chút từng chi tiết",music:"Nhạc acoustic",capcut:"Mẫu cận cảnh chậm",
+ ai:"Biến ảnh cận này thành video 4 giây: camera trượt rất chậm sang phải, ánh nắng nhẹ, không thay đổi đồ vật.",
+ msg:"Tụi mình chăm từng chi tiết nhỏ để bạn thấy dễ chịu ngay khi bước vào."},
+// ---- Dịp lễ ----
+{id:"le-valentine",cat:"le",occ:"valentine",title:"Valentine không cần chen chúc",hook:"Valentine này hẹn ở đâu cho riêng tư?",
+ why:"Dịp đặt phòng cặp đôi đông nhất năm. Đăng trước 1 tuần.",
+ shots:[["Hoa, nến trên bàn",2,"Cận"],["Phòng đèn vàng",2,""],["Hai tay nắm nhau",2,"Cận"],["Máy chiếu phim tình cảm",2,""]],
+ text:"Valentine đặt sớm",music:"Nhạc tình cảm",capcut:"Mẫu Valentine",
+ ai:"Chỉnh ảnh cho không khí Valentine: ánh nến ấm, tông hồng nhẹ. Chỉ giữ đồ trang trí có thật trong ảnh.",
+ msg:"Valentine phòng kín sớm lắm. Đặt trước để có giờ đẹp."},
+{id:"le-8-3",cat:"le",occ:"8-3",title:"Quà 8/3 cho nàng",hook:"8/3 không biết tặng gì? Tặng nàng một buổi hẹn",
+ why:"Đăng trước 5 đến 7 ngày.",shots:[["Hoa trên giường",2,""],["Phòng đèn ấm",2,""],["Thiệp nhỏ",2,"Cận"],["Nàng mở cửa bước vào",3,""]],
+ text:"Quà 8/3",music:"Nhạc nhẹ",capcut:"Mẫu ngày phụ nữ",ai:"",msg:"Một buổi hẹn riêng tư là món quà nàng nhớ lâu."},
+{id:"le-20-10",cat:"le",occ:"20-10",title:"20/10 hẹn hò",hook:"20/10 này dẫn nàng đi đâu?",
+ why:"Đăng trước 5 đến 7 ngày.",shots:[["Hoa trên giường",2,""],["Phòng đèn ấm",2,""],["Thiệp nhỏ",2,"Cận"],["Hai người xem phim",3,""]],
+ text:"Quà 20/10",music:"Nhạc nhẹ",capcut:"Mẫu ngày phụ nữ",ai:"",msg:"Một buổi hẹn riêng tư, ấm áp cho ngày của nàng."},
+{id:"le-dai-ngay",cat:"le",occ:"30-4,2-9",title:"Lễ dài ngày không cần đi xa",hook:"Lễ này không đi xa? Ở lại Sài Gòn chill nè",
+ why:"Người ở lại thành phố tìm chỗ nghỉ ngơi gần.",shots:[["Đường phố vắng",2,""],["Phòng ban công nắng",2,""],["Xem phim",2,""],["Ngủ nướng",2,""]],
+ text:"Lễ này ở gần thôi",music:"Nhạc vui",capcut:"Mẫu holiday",ai:"",msg:"Không cần chen xe đi xa, vẫn có kỳ nghỉ nhỏ ngay Sài Gòn."},
+{id:"le-noel",cat:"le",occ:"noel",title:"Giáng sinh ấm áp",hook:"Noel này không cần chen chúc ngoài đường",
+ why:"Đăng từ giữa tháng 12. Một dây đèn nháy nhỏ là đủ không khí.",
+ shots:[["Dây đèn nháy vàng trên đầu giường",2,"Cận, tắt đèn chính"],["Cây thông nhỏ hoặc vòng nguyệt quế",2,""],["Phim Giáng sinh trên máy chiếu",3,""],["Hai ly ca cao nóng",2,"Cận, có khói"]],
+ text:"Noel ở {ten}",music:"Nhạc Giáng sinh nhẹ",capcut:"Mẫu Christmas",
+ ai:"Chỉnh ảnh phòng có dây đèn nháy này cho ánh đèn lung linh hơn, tông ấm, giữ nguyên mọi đồ thật.",
+ note:"Nên trang trí thật (dây đèn khoảng 50–100k). Nếu thêm đồ trang trí bằng AI thì ghi \"ảnh minh họa\".",
+ msg:"Đèn nháy, phim Giáng sinh, ca cao nóng. Noel ấm áp cho hai người."},
+{id:"le-nam-moi",cat:"le",occ:"nam-moi",title:"Đếm ngược năm mới",hook:"Đêm giao thừa: đếm ngược ở đâu?",
+ why:"Gói qua đêm 31/12 thường kín sớm.",shots:[["Đồng hồ gần 12 giờ",2,"Cận"],["Hai người cụng ly",2,""],["Pháo hoa trên điện thoại hoặc máy chiếu",2,""],["Sáng 1/1 kéo rèm",2,""]],
+ text:"Countdown ở {ten}",music:"Nhạc sôi động",capcut:"Mẫu countdown",ai:"",msg:"Đón năm mới ấm cúng, qua đêm thong thả. Đặt sớm nha."},
+{id:"le-tet",cat:"le",occ:"tet",title:"Tết ở lại Sài Gòn",hook:"Tết không về quê? Có chỗ cho bạn nè",
+ why:"Người ở lại dịp Tết cần chỗ nghỉ, phòng ít đối thủ mở cửa.",shots:[["Phòng có cành mai hoặc đào nhỏ",2,""],["Bánh kẹo Tết trên bàn",2,"Cận"],["Đường Sài Gòn vắng",2,""],["Xem phim",2,""]],
+ text:"Mở cửa xuyên Tết",music:"Nhạc Tết nhẹ",capcut:"Mẫu Tết",ai:"",
+ note:"Chỉ đăng nếu thật sự mở cửa dịp Tết. Ghi rõ giá Tết nếu có phụ thu.",
+ msg:"Mở cửa xuyên Tết, đón bạn như ở nhà."}
+];
+
+// ---------- Tiện ích ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parseYmd = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d); };
+const now = new Date(); const TODAY = ymd(now);
+const DOW = ["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
+const ls = { get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+             set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+let toastT;
+const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove("on"), 1800); };
+
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); toast("Đã sao chép"); }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch(_){}
+    ta.remove(); toast(ok ? "Đã sao chép" : "Không sao chép được, hãy giữ tay vào chữ để chép");
+  }
+}
+
+// ---------- Trạng thái ----------
+let houses = Object.assign({}, HOUSES0, ls.get("ytdb-houses", {}));
+let cur = ls.get("ytdb-cur", "olie"); if (!houses[cur]) cur = "olie";
+let done = ls.get("ytdb-done", {});      // id -> {q:ngày quay, d:ngày đăng}
+let mine = ls.get("ytdb-mine", []);      // ý tưởng AI đã lưu
+let offset = 0, shown = null, aiCaps = null;
+let db = null, sample = null;
+
+const allIdeas = () => mine.concat(IDEAS);
+const H = () => houses[cur];
+
+// ---------- Dịp, mùa ----------
+function nearOcc(){
+  const out = [];
+  const y = now.getFullYear();
+  for (const [k,name,m,d] of OCC) for (const yy of [y, y+1]) {
+    const diff = (new Date(yy,m-1,d) - parseYmd(TODAY)) / 864e5;
+    if (diff >= -1 && diff <= 12) out.push({k,name,diff});
+  }
+  for (const yy of [y, y+1]) if (TET[yy]) {
+    const diff = (parseYmd(TET[yy]) - parseYmd(TODAY)) / 864e5;
+    if (diff >= -4 && diff <= 14) out.push({k:"tet",name:"Tết",diff});
+  }
+  return out;
+}
+const OCC_NOW = nearOcc();
+const month = now.getMonth()+1, dow = now.getDay();
+function fits(i){
+  if (i.need && !H()[i.need]) return false;
+  if (i.occ) return i.occ.split(",").some(o => OCC_NOW.some(x => x.k === o));
+  if (i.when === "mua") return month >= 5 && month <= 11;
+  if (i.when === "nang") return month >= 3 && month <= 5;
+  if (i.when === "thuong") return dow >= 1 && dow <= 3;
+  if (i.when === "cuoituan") return dow >= 4 && dow <= 6;
+  return true;
+}
+function recent(id){ const r = done[cur+":"+id]; if (!r) return false; const t = r.d || r.q; return (parseYmd(TODAY) - parseYmd(t)) / 864e5 < 21; }
+
+function pickToday(){
+  const pool = [];
+  for (const i of IDEAS) {
+    if (!fits(i) || recent(i.id)) continue;
+    const w = i.occ ? 5 : i.when ? 2 : 1;
+    for (let k=0;k<w;k++) pool.push(i);
+  }
+  const list = pool.length ? pool : IDEAS;
+  return list[hash(TODAY+cur+offset) % list.length];
+}
+
+// ---------- Ghép thông tin nhà ----------
+function fill(s, h, i){
+  const loai = (h.loai||"").split(",").map(x=>x.trim()).filter(Boolean);
+  const map = {ten:h.ten, khu:h.khu||h.dc||"Sài Gòn", g2:h.g2||"giá tốt", g3:h.g3||"giá tốt", gd:h.gd||"giá tốt", gt:h.gt||"giá tốt",
+    loai1:loai[0]||"Phòng ban công", loai2:loai[1]||"phòng cửa sổ", phong:"201"};
+  return String(s||"").replace(/\{(\w+)\}/g, (m,k) => map[k] ?? m);
+}
+function captions(i){
+  const h = H();
+  const hook = fill(i.hook, h, i), msg = fill(i.msg, h, i);
+  const nb = (h.nb||"").split("\n").map(x=>x.trim()).filter(Boolean);
+  const price = [h.g2 && "2 giờ chỉ từ "+h.g2, h.gd && "qua đêm "+h.gd].filter(Boolean).join(" · ");
+  const B = "\u0001";
+  const fb = [hook.toUpperCase(), B, msg, B,
+    ...nb.map(x=>"✨ "+x), nb.length?B:"",
+    price && "💰 "+price, h.dc && "📍 "+h.dc, h.tel && "📞 "+h.tel,
+    "💌 Inbox "+h.ten+" để giữ phòng nhé!", B, h.tag].filter(Boolean).join("\n").replace(/\u0001/g,"").replace(/\n{3,}/g,"\n\n").trim();
+  const tt = [hook, msg, [h.khu && "📍 "+h.khu, h.g2 && "từ "+h.g2+"/2h"].filter(Boolean).join(" · "),
+    (h.tag||"")+" #homestay #henho #fyp"].filter(Boolean).join("\n");
+  const zl = [h.ten+" báo nè: "+hook, msg, price ? price.charAt(0).toUpperCase()+price.slice(1)+"." : "",
+    "Nhắn mình để giữ phòng nha"+(h.tel ? " "+h.tel : "")+" 💬"].filter(Boolean).join("\n");
+  return {fb, tt, zl};
+}
+
+// ---------- Vẽ thẻ ý tưởng ----------
+function renderIdea(i){
+  shown = i; aiCaps = null;
+  const h = H(), st = done[cur+":"+i.id] || {};
+  const total = i.shots.reduce((a,s)=>a+(+s[1]||0),0);
+  const occ = i.occ && OCC_NOW.find(x => i.occ.split(",").includes(x.k));
+  const caps = captions(i);
+  $("#idea").innerHTML = `
+    <span class="tag">${esc(CATS[i.cat]||i.cat)}</span>
+    ${occ ? `<span class="tag hot">${esc(occ.name)}${occ.diff>0?" còn "+Math.ceil(occ.diff)+" ngày":""}</span>` : ""}
+    ${st.d ? `<span class="tag">Đã đăng ${esc(st.d.slice(8)+"/"+st.d.slice(5,7))}</span>` : st.q ? `<span class="tag">Đã quay</span>` : ""}
+    <h2>${esc(fill(i.title,h,i))}</h2>
+    <p class="hook">Câu mở đầu: <b>${esc(fill(i.hook,h,i))}</b></p>
+    <p class="why">${esc(i.why||"")}</p>
+    <div class="acts">
+      <button id="other">Ý tưởng khác</button>
+      <button id="mq" ${st.q?"disabled":""}>${st.q?"Đã quay":"Đánh dấu đã quay"}</button>
+      <button id="md" class="main" ${st.d?"disabled":""}>${st.d?"Đã đăng":"Đánh dấu đã đăng"}</button>
+    </div>
+
+    <h3>Kịch bản quay <span class="total">· ${i.shots.length} cảnh, khoảng ${Math.round(total)} giây, quay dọc 9:16</span></h3>
+    <div class="strip">${i.shots.map((s,n)=>`
+      <div class="shot"><span class="n">Cảnh ${n+1}</span><span class="s">${esc(s[1])}s</span>
+        <span class="w">${esc(fill(s[0],h,i))}</span>${s[2]?`<span class="h">${esc(s[2])}</span>`:""}</div>`).join("")}
+    </div>
+
+    <div class="grid">
+      <div class="box"><h4>Chữ chèn lên video</h4><p class="over">${esc(fill(i.text,h,i))}</p>
+        <p class="note">Nhạc: ${esc(i.music||"tùy chọn")}</p><p class="note">CapCut: ${esc(i.capcut||"")}</p></div>
+      ${i.ai ? `<div class="box"><h4>Lời nhắn cho Gemini / Kling <button class="small" data-copy="ai">Sao chép</button></h4>
+        <div class="cap" id="c-ai">${esc(fill(i.ai,h,i))}</div>
+        <p class="note">Chỉ chỉnh ánh sáng và không khí. Không thêm thứ phòng không có.</p></div>` : ""}
+      ${i.note ? `<div class="box"><h4>Lưu ý</h4><p>${esc(i.note)}</p></div>` : ""}
+    </div>
+
+    <h3>Caption <span class="total" id="capsrc">· soạn sẵn theo thông tin ${esc(h.ten)}</span></h3>
+    <div class="grid">
+      ${[["fb","Fanpage"],["tt","TikTok"],["zl","Zalo"]].map(([k,n])=>`
+      <div class="box"><h4>${n} <button class="small" data-copy="${k}">Sao chép</button></h4><div class="cap" id="c-${k}">${esc(caps[k])}</div></div>`).join("")}
+    </div>
+    <div class="acts"><button id="rewrite" class="${sample?"":"hidden"}">Viết lại caption bằng AI</button>
+      ${i.cat==="ai" && !mine.some(m=>m.id===i.id) ? `<button id="save">Lưu vào kho</button>` : ""}</div>
+    <p class="msg" id="rwmsg"></p>
+    ${!h.tel || !h.g2 ? `<div class="warn">Caption còn thiếu ${[!h.g2&&"giá",!h.tel&&"hotline"].filter(Boolean).join(" và ")}. Điền ở tab <a href="#nha">Thông tin nhà</a>.</div>` : ""}
+  `;
+}
+
+$("#idea").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.copy) return copy($("#c-"+b.dataset.copy).textContent);
+  if (b.id === "other") { offset++; renderIdea(pickToday()); window.scrollTo({top:0}); }
+  if (b.id === "mq") mark(shown.id, "q");
+  if (b.id === "md") mark(shown.id, "d");
+  if (b.id === "rewrite") rewrite();
+  if (b.id === "save") { mine.unshift(shown); ls.set("ytdb-mine", mine); saveMine(shown); b.remove(); toast("Đã lưu vào kho"); renderList(); }
+});
+
+function mark(id, k){
+  const key = cur+":"+id;
+  const r = Object.assign({}, done[key]); r[k] = TODAY; if (k==="d" && !r.q) r.q = TODAY;
+  done[key] = r; ls.set("ytdb-done", done);
+  if (db) db.doc("done/"+key.replace(/[^\w-]/g,"_")).set({key, ...r}).catch(()=>{});
+  toast(k==="q" ? "Đã ghi: đã quay" : "Đã ghi: đã đăng");
+  if (shown && shown.id === id) renderIdea(shown);
+  renderList();
+}
+
+// ---------- AI ----------
+function houseText(){
+  const h = H();
+  return `Tên: ${h.ten}\nKhu vực: ${h.khu}\nĐịa chỉ: ${h.dc}\nHotline: ${h.tel}\nGiá 2 giờ từ: ${h.g2}\nGiá 3 giờ từ: ${h.g3}\nQua đêm từ: ${h.gd}\nThuê tháng: ${h.gt}\nLoại phòng: ${h.loai}\nĐiểm nổi bật (chỉ được nhắc những điểm này):\n${h.nb}\nHashtag: ${h.tag}\nNhận trang trí: ${h.tt?"có":"không"}`;
+}
+async function ask(prompt){
+  if (sample.json) { try { return await sample.json(prompt); } catch(e){ if (e && e.code) throw e; } }
+  const r = await sample(prompt);
+  const m = r.text.match(/\{[\s\S]*\}/); if (!m) throw {message:"AI trả lời không đúng dạng"};
+  return JSON.parse(m[0]);
+}
+function aiErr(e){ return e && e.code === "rate_limited" ? "AI đang bận, thử lại sau ít phút." : e && e.code === "not_granted" ? "Chưa cho phép dùng AI trên trang này." : "Không gọi được AI, thử lại sau."; }
+
+async function rewrite(){
+  const b = $("#rewrite"), m = $("#rwmsg"); b.disabled = true; m.className = "msg"; m.textContent = "AI đang viết…";
+  const i = shown, h = H();
+  const prompt = `Bạn viết caption mạng xã hội tiếng Việt cho một homestay ở TP.HCM, khách chủ yếu là cặp đôi đặt theo giờ.
+Thông tin nhà:
+${houseText()}
+
+Ý tưởng video: ${fill(i.title,h,i)}
+Câu mở đầu: ${fill(i.hook,h,i)}
+Thông điệp: ${fill(i.msg,h,i)}
+
+Quy tắc: không bịa tiện ích, giá, khuyến mãi hay lời khen không có ở trên; ô nào trống thì bỏ qua; giọng thân thiện, trẻ trung, có vài emoji; không dùng từ ngữ nhạy cảm.
+Trả về đúng JSON: {"fb":"bài Fanpage 80-150 chữ, có giá, địa chỉ, lời mời inbox, hashtag cuối bài","tt":"caption TikTok dưới 150 ký tự kèm 4-6 hashtag","zl":"tin Zalo ngắn 2-4 dòng, thân mật, mời nhắn giữ phòng"}`;
+  try {
+    const r = await ask(prompt);
+    for (const k of ["fb","tt","zl"]) if (r[k]) $("#c-"+k).textContent = String(r[k]);
+    $("#capsrc").textContent = "· AI vừa viết lại, đọc lại trước khi đăng";
+    m.textContent = "Xong. Bấm lại để có bản khác.";
+  } catch(e){ m.className = "msg err"; m.textContent = aiErr(e); }
+  b.disabled = false;
+}
+
+$("#gen").addEventListener("click", async () => {
+  if (!sample) return;
+  const b = $("#gen"), m = $("#genmsg"); b.disabled = true; m.className = "msg"; m.textContent = "AI đang nghĩ…";
+  const topic = $("#topic").value.trim();
+  const titles = allIdeas().map(i=>i.title).join("; ");
+  const prompt = `Bạn là người làm nội dung TikTok, Fanpage, Zalo cho homestay ở TP.HCM, khách chủ yếu cặp đôi đặt theo giờ. Hôm nay là ${DOW[dow]} ${now.getDate()}/${month}/${now.getFullYear()}.
+Thông tin nhà:
+${houseText()}
+
+${topic ? "Chủ đề người dùng muốn: "+topic : "Tự chọn chủ đề hợp với thời điểm."}
+Không trùng các ý tưởng đã có: ${titles}
+
+Nghĩ 1 ý tưởng video dọc 15-25 giây, quay bằng điện thoại, một người tự quay được trong 10 phút. Chỉ dùng tiện ích có trong thông tin nhà. Lời nhắn cho AI chỉnh ảnh (trường ai) chỉ được chỉnh ánh sáng, màu, chuyển động; không thêm đồ vật phòng không có; để trống nếu không cần.
+Trả về đúng JSON: {"title":"tên ý tưởng","hook":"câu mở đầu","why":"vì sao ý tưởng này hiệu quả, 1 câu","shots":[["cảnh quay",2,"cách quay, góc máy"]],"text":"chữ chèn lên video","music":"kiểu nhạc","capcut":"gợi ý mẫu CapCut cần tìm","ai":"lời nhắn cho Gemini/Kling hoặc chuỗi rỗng","msg":"thông điệp 1-2 câu cho caption"}
+shots có 4 đến 6 cảnh.`;
+  try {
+    const r = await ask(prompt);
+    if (!r || !r.title || !Array.isArray(r.shots)) throw {message:"bad"};
+    const idea = {id:"ai-"+Date.now(), cat:"ai", title:String(r.title), hook:String(r.hook||""), why:String(r.why||""),
+      shots:r.shots.slice(0,8).map(s=>[String(s[0]||""), Number(s[1])||2, String(s[2]||"")]),
+      text:String(r.text||""), music:String(r.music||""), capcut:String(r.capcut||""), ai:String(r.ai||""), msg:String(r.msg||"")};
+    renderIdea(idea); m.textContent = "Đã có ý tưởng mới ở trên. Bấm \"Lưu vào kho\" nếu muốn giữ lại.";
+    window.scrollTo({top:0});
+  } catch(e){ m.className = "msg err"; m.textContent = aiErr(e); }
+  b.disabled = false;
+});
+
+// ---------- Kho ----------
+function renderList(){
+  const q = $("#q").value.trim().toLowerCase(), c = $("#cat").value, s = $("#stt").value, h = H();
+  const rows = allIdeas().filter(i => {
+    if (i.need && !h[i.need]) return false;
+    if (c && i.cat !== c) return false;
+    const st = done[cur+":"+i.id] || {};
+    if (s === "chua" && st.q) return false;
+    if (s === "quay" && !(st.q && !st.d)) return false;
+    if (s === "dang" && !st.d) return false;
+    return !q || (i.title+" "+i.hook+" "+i.msg).toLowerCase().includes(q);
+  });
+  $("#list").innerHTML = rows.length ? rows.map(i => {
+    const st = done[cur+":"+i.id] || {};
+    return `<div class="item"><span class="t">${esc(CATS[i.cat]||i.cat)} · ${i.shots.length} cảnh</span>
+      <b>${esc(fill(i.title,h,i))}</b><span class="t">${esc(fill(i.hook,h,i))}</span>
+      ${st.d ? `<span class="st">Đã đăng ${esc(st.d.slice(8)+"/"+st.d.slice(5,7))}</span>` : st.q ? `<span class="st">Đã quay ${esc(st.q.slice(8)+"/"+st.q.slice(5,7))}</span>` : ""}
+      <div class="row2"><button class="small main" data-open="${esc(i.id)}">Mở kịch bản</button>
+      ${i.cat==="ai" ? `<button class="small" data-del="${esc(i.id)}">Xóa</button>` : ""}</div></div>`;
+  }).join("") : `<p class="why">Không có ý tưởng nào khớp.</p>`;
+}
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.open) { const i = allIdeas().find(x=>x.id===b.dataset.open); if (i) { renderIdea(i); location.hash = "hom-nay"; window.scrollTo({top:0}); } }
+  if (b.dataset.del) {
+    const id = b.dataset.del; mine = mine.filter(x=>x.id!==id); ls.set("ytdb-mine", mine);
+    if (db) db.doc("mine/"+id).delete().catch(()=>{});
+    renderList(); toast("Đã xóa");
+  }
+});
+["q","cat","stt"].forEach(id => $("#"+id).addEventListener("input", renderList));
+$("#cat").innerHTML = `<option value="">Mọi chủ đề</option>` + Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+
+// ---------- Thông tin nhà ----------
+const FIELDS = ["ten","khu","dc","tel","g2","g3","gd","gt","loai","nb","tag","tt"];
+function renderHouse(){
+  const h = H(); $("#hname").textContent = h.ten;
+  for (const f of FIELDS) $("#h-"+f).value = h[f] || "";
+}
+function renderHouseSelect(){
+  $("#house").innerHTML = Object.entries(houses).map(([k,h])=>`<option value="${esc(k)}" ${k===cur?"selected":""}>${esc(h.ten)}</option>`).join("");
+}
+$("#hf").addEventListener("submit", e => {
+  e.preventDefault();
+  const h = {}; for (const f of FIELDS) h[f] = $("#h-"+f).value.trim();
+  if (!h.ten) h.ten = HOUSES0[cur] ? HOUSES0[cur].ten : "Nhà";
+  houses[cur] = h; saveHouses();
+  $("#hmsg").textContent = "Đã lưu. Caption đã cập nhật."; setTimeout(()=>$("#hmsg").textContent="", 2500);
+  renderHouseSelect(); renderIdea(shown && shown.cat==="ai" ? shown : pickToday()); renderList();
+});
+$("#hreset").addEventListener("click", () => {
+  if (!HOUSES0[cur]) return;
+  houses[cur] = Object.assign({}, HOUSES0[cur]); saveHouses(); renderHouse(); renderHouseSelect(); renderIdea(pickToday());
+  $("#hmsg").textContent = "Đã đưa về mặc định.";
+});
+function saveHouses(){
+  const diff = {}; for (const k in houses) diff[k] = houses[k];
+  ls.set("ytdb-houses", diff);
+  if (db) db.doc("app/houses").set({houses: diff, at: Date.now()}).catch(()=>{});
+}
+function saveMine(i){ if (db) db.doc("mine/"+i.id).set(i).catch(()=>{}); }
+$("#house").addEventListener("change", e => {
+  cur = e.target.value; ls.set("ytdb-cur", cur); offset = 0;
+  renderHouse(); renderIdea(pickToday()); renderList();
+});
+
+// ---------- Điều hướng ----------
+function route(){
+  const v = ["hom-nay","kho","nha"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "hom-nay";
+  for (const s of ["hom-nay","kho","nha"]) $("#v-"+s).classList.toggle("hidden", s !== v);
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+}
+window.addEventListener("hashchange", route);
+
+// ---------- Khởi động ----------
+$("#today").textContent = DOW[dow]+", "+now.getDate()+"/"+month+"/"+now.getFullYear() + (OCC_NOW.length ? " · Sắp tới: "+OCC_NOW.map(o=>o.name).join(", ") : "");
+renderHouseSelect(); renderHouse(); renderIdea(pickToday()); renderList(); route();
+// AI: chỉ hiện khi mở trên claude.ai; bản GitHub không có phần này
+(async () => {
+  try { sample = window.claude && await window.claude.use("sample"); } catch(e){ sample = null; }
+  if (sample) { $("#aibox").classList.remove("hidden"); const rw = $("#rewrite"); if (rw) rw.classList.remove("hidden"); }
+})();
+
+// Đồng bộ giữa điện thoại và máy tính
+(async () => {
+  try { db = window.claude && await window.claude.use("db"); } catch(e){ db = null; }
+  if (!db) return;
+  try {
+    const s = await db.doc("app/houses").get();
+    if (s.exists && s.data().houses) { houses = Object.assign({}, HOUSES0, s.data().houses); ls.set("ytdb-houses", s.data().houses); }
+    const d = await db.collection("done").get();
+    for (const x of d.docs) { const v = x.data(); if (v && v.key) { const {key, ...r} = v; done[key] = r; } }
+    ls.set("ytdb-done", done);
+    const mm = await db.collection("mine").get();
+    const seen = new Set(mine.map(x=>x.id));
+    for (const x of mm.docs) { const v = x.data(); if (v && v.id && !seen.has(v.id)) mine.push(v); }
+    ls.set("ytdb-mine", mine);
+    if (!houses[cur]) cur = "olie";
+    renderHouseSelect(); renderHouse();
+    if (!shown || shown.cat !== "ai") renderIdea(pickToday()); else renderIdea(shown);
+    renderList();
+  } catch(e){}
+})();
+}
+</script>
+</body>
+</html>
